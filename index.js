@@ -30,10 +30,11 @@ function salvarClientes(clientes) {
     try {
         const dir = path.dirname(DB_FILE);
         if (!fs.existsSync(dir)) {
-            fs.mkdirSync(dir, { recursive: true });
+            fs.mkdirSync(dir);
         }
+        const data = JSON.stringify(clientes, null, 4);
         fs.writeFileSync(DB_FILE, JSON.stringify(clientes, null, 2), 'utf-8');
-        console.log('Clientes salvos com sucesso.');
+        console.log(`\n Clientes salvos com sucesso em: ${DB_FILE}`);
     } catch (error) {
         console.error('Erro ao salvar clientes:', error.message);
     }
@@ -42,6 +43,10 @@ function salvarClientes(clientes) {
 /**
  * @param {string} nome
  * @param {string} cpf
+ * @param {int} cep
+ * @param {string} rua
+ * @param {string} cidade
+ * @param {string} estado
  */
 
 function adicionarCliente(nome,cpf) {
@@ -50,21 +55,19 @@ function adicionarCliente(nome,cpf) {
           id: Date.now(),
             nome: nome,
             cpf: cpf,
-            data_criacao: new Date().toISOString()
+            data_criacao: new Date().toISOString(),
+            cep: numero,
+            rua: nome,
+            cidade: nome,
+            estado: nome
     }
-    };
+   
 
     clientes.push(novoCliente);
     salvarClientes(clientes);
-    console.log('\n Cliente ${nome} adicionado com sucesso!');
-
-console.log('--- Iniciando Simulação NoSQL (Document Store em JSON) ---\n');
-adicionarCliente('Ana', '987.654.321-00');
-adicionarCliente('Gisele', '654.321.987-00');
-adicionarCliente('Leão', '321.987.654-00');
-adicionarCliente('Mateus', '159.753.486-00');
-
-const clientesAtuais = carregarClientes();
-console.log('\n Clientes atuais no banco de dados:');
-console.log(clientesAtuais);
-console.log("\n--- Finalizando Simulação NoSQL ---(Document Store em JSON) ---");
+    console.log(`\n Cliente ${novoCliente.nome} adicionado com sucesso!`);
+ };
+module.exports = {
+    adicionarCliente,
+    carregarClientes
+};
