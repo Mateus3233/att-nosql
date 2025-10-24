@@ -49,7 +49,7 @@ function salvarClientes(clientes) {
  * @param {string} estado
  */
 
-function adicionarCliente(nome,cpf) {
+function adicionarCliente(nome,cpf,cep,rua,cidade,estado) {
     const clientes = carregarClientes();
     const novoCliente = {
           id: Date.now(),
@@ -69,5 +69,6 @@ function adicionarCliente(nome,cpf) {
  };
 module.exports = {
     adicionarCliente,
-    carregarClientes
+    carregarClientes,
+    salvarClientes
 };
